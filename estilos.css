@@ -1,0 +1,951 @@
+/* ==========================================================
+   ESTILOS DE LA MAQUETA DE TIENDA
+   Colores principales: #f336ca (títulos y botón), #d43bf6 (degradado),
+   #af20d3 (detalles), #414141 (pie). Cámbialos con Buscar y Reemplazar.
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+}
+
+.contenedor {
+    padding: 60px 0;
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.titulo {
+    color: rgb(243, 167, 54);
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* ---------- Cabecera ---------- */
+/* Para usar una foto de fondo: agrega  , url(../img/tu-foto.jpg)  al final del background
+   y las líneas  background-size: cover;  background-attachment: fixed;  */
+header {
+    width: 100%;
+    height: 600px;
+    background: linear-gradient(to right, #fafafa86, #efab4486), #ff890a;
+    position: relative;
+}
+
+nav {
+    text-align: right;
+    padding: 30px 50px 0 0;
+}
+
+/* Menú (opcional): cada <li><a> se muestra a la derecha */
+.menu > li {
+    float: right;
+}
+
+.menu li a {
+    display: block;
+    float: right;
+    font-size: 15.5px;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 14px;
+    transition-duration: 0.4s;
+}
+
+.menu li a:hover {
+    background-color: #a5631380;
+}
+
+header .textos-header {
+    display: flex;
+    height: 430px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.textos-header h1 {
+    font-size: 50px;
+    color: #fff;
+}
+
+.textos-header h2 {
+    font-size: 30px;
+    font-weight: 300;
+    color: #fff;
+}
+
+/* ---------- Sobre nosotros ---------- */
+.sobre-nosotros {
+    padding: 52px 0 60px 0;
+}
+
+.contenedor-sobre-nosotros {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.imagen-about-us {
+    width: 47%;
+    min-height: 315px;
+    border: 5px double rgb(249, 191, 124);
+    box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 5%;
+}
+
+/* Relleno del video (reemplázalo por el iframe de YouTube) */
+.video-ph {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    color: #9a826a;
+    background: #fdf0e1;
+}
+
+.sobre-nosotros .contenido-textos {
+    width: 48%;
+}
+
+.contenido-textos h3 {
+    margin-bottom: 15px;
+}
+
+.contenido-textos h3 span {
+    background: #ebae74;
+    color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    text-align: center;
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.5);
+    margin-right: 5px;
+}
+
+.contenido-textos p {
+    padding: 0 0 30px 15px;
+    font-weight: 300;
+    text-align: justify;
+}
+
+/* ---------- Catálogo ---------- */
+.portafolio {
+    background: #f2f2f2;
+}
+
+.galeria-port {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.imagen-port {
+    width: 24%;
+    margin-bottom: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imagen-port:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Cuando uses fotos: <div class="imagen-port"><img src="img/1.jpg" alt=""></div> */
+.imagen-port > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Bloque de relleno (en lugar de una foto) */
+.imagen-port .relleno {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #ffd9a8, #ff8528);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Ventana al hacer clic en un producto */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-caja {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.modal-caja .relleno,
+.modal-caja img {
+    width: 100%;
+    margin-bottom: 16px;
+    border-radius: 6px;
+}
+
+.modal-caja p {
+    color: #555;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    border: 0;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ---------- Contacto ---------- */
+.tarjeta-contacto {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.tarjeta-contacto p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.dm-button {
+    display: inline-block;
+    background-color: rgb(255, 133, 40);
+    color: #fff;
+    font-size: 16px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dm-button:hover {
+    background-color: #a56313;
+}
+
+/* ---------- Pie ---------- */
+footer {
+    background: #414141;
+    padding: 60px 0 30px 0;
+    margin: auto;
+    overflow: hidden;
+}
+
+.contenedor-footer {
+    display: flex;
+    width: 90%;
+    justify-content: space-evenly;
+    margin: auto;
+    padding-bottom: 50px;
+    border-bottom: 1px solid #ccc;
+}
+
+.content-foo {
+    text-align: center;
+}
+
+.content-foo h4 {
+    color: #fff;
+    border-bottom: 3px solid #f99751;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.content-foo p {
+    color: #ccc;
+}
+
+.button-2 {
+    color: rgb(247, 154, 62);
+}
+
+.titulo-final {
+    text-align: center;
+    font-size: 24px;
+    margin: 20px 0 0 0;
+    color: #9e9797;
+}
+
+/* ---------- Tablet y teléfono (hasta 900 px) ---------- */
+@media screen and (max-width: 900px) {
+    .contenedor-sobre-nosotros {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .sobre-nosotros .contenido-textos,
+    .imagen-about-us {
+        width: 90%;
+    }
+
+    .imagen-port {
+        width: 44%;
+    }
+
+    .tarjeta-contacto {
+        padding: 15px;
+        width: 90%;
+    }
+
+    .dm-button {
+        padding: 12px 25px;
+        font-size: 18px;
+    }
+}
+
+/* ---------- Teléfono chico (hasta 500 px) ---------- */
+@media screen and (max-width: 500px) {
+    nav {
+        text-align: center;
+        padding: 30px 0 0 0;
+    }
+
+    .textos-header h1 {
+        font-size: 35px;
+    }
+
+    .textos-header h2 {
+        font-size: 20px;
+    }
+
+    .imagen-about-us {
+        margin-bottom: 60px;
+        width: 99%;
+    }
+
+    .sobre-nosotros .contenido-textos {
+        width: 95%;
+    }
+
+    .imagen-port {
+        width: 95%;
+    }
+
+    .contenedor-footer {
+        flex-direction: column;
+        border: none;
+    }
+
+    .content-foo {
+        margin-bottom: 20px;
+    }
+
+    .content-foo h4 {
+        border: none;
+    }
+
+    .content-foo p {
+        border-bottom: 1px solid #f2f2f2;
+        padding-bottom: 20px;
+    }
+
+    .titulo-final {
+        font-size: 20px;
+    }
+}
+
+/* ==========================================================
+   CARRITO, COTIZACIÓN Y CHAT
+   Colores: --o1 botones, --o2 títulos, --o3 detalles, --o4 hover
+========================================================== */
+:root {
+    --o1: #ff8528;
+    --o2: #f3a736;
+    --o3: #f99751;
+    --o4: #a56313;
+    --grad: linear-gradient(120deg, #ff8528, #f3a736);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Ventana del producto */
+.modal {
+    animation: aparece 0.25s ease both;
+}
+
+.modal-caja {
+    animation: sube 0.3s ease both;
+}
+
+.modal-media {
+    width: 70%;
+    margin: 0 auto 14px;
+}
+
+.modal-media img,
+.modal-media .relleno {
+    width: 100%;
+    margin-bottom: 0;
+    border-radius: 8px;
+}
+
+.modal-nombre {
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.modal-caja .en-carrito {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--o4);
+}
+
+.cantidad {
+    display: inline-flex;
+    align-items: center;
+    margin: 16px 0;
+    border: 1px solid #e5d3bf;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cantidad button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: #fdf0e1;
+    color: var(--o4);
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cantidad button:hover {
+    background: #fbd9b0;
+}
+
+.cantidad input,
+.cantidad span {
+    width: 52px;
+    height: 42px;
+    border: 0;
+    text-align: center;
+    font: inherit;
+    font-weight: 700;
+    line-height: 42px;
+}
+
+.cantidad input {
+    -moz-appearance: textfield;
+}
+
+.cantidad input::-webkit-outer-spin-button,
+.cantidad input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.cantidad.chica button,
+.cantidad.chica span {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 16px;
+}
+
+.btn-principal {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--grad);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255, 133, 40, 0.35);
+}
+
+.btn-principal:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-sec {
+    display: block;
+    width: 100%;
+    padding: 11px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #555;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cuenta {
+    display: inline-block;
+    min-width: 22px;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--o4);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Botón flotante del carrito */
+.carrito-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255, 133, 40, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.carrito-fab:hover {
+    transform: scale(1.06);
+}
+
+.carrito-fab.pop {
+    animation: pop 0.45s ease;
+}
+
+.carrito-fab .cuenta {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    margin: 0;
+    background: #333;
+    color: #fff;
+}
+
+/* Panel del carrito */
+.carrito-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.carrito {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 100%);
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.25);
+    transform: translateX(105%);
+    transition: transform 0.35s ease;
+}
+
+.carrito.abierto {
+    transform: none;
+}
+
+.carrito-fondo.abierto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.carrito-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.carrito-cab h3 {
+    color: #333;
+}
+
+.carrito-cab button {
+    border: 0;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.carrito-lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 20px;
+}
+
+.vacio {
+    margin-top: 60px;
+    text-align: center;
+    color: #888;
+    line-height: 1.6;
+}
+
+.c-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    animation: sube 0.3s ease both;
+}
+
+.mini {
+    flex: none;
+    width: 54px;
+    height: 54px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.mini img,
+.mini .relleno {
+    width: 100%;
+    height: 100%;
+    font-size: 8px;
+    text-align: center;
+    object-fit: cover;
+}
+
+.c-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.c-info b {
+    display: block;
+    color: #333;
+}
+
+.c-info .cantidad {
+    margin: 6px 0 0;
+}
+
+.c-quitar {
+    border: 0;
+    background: none;
+    color: #aaa;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.c-quitar:hover {
+    color: #d33;
+}
+
+.carrito-pie {
+    display: grid;
+    gap: 10px;
+    padding: 16px 20px 20px;
+    border-top: 1px solid #eee;
+}
+
+.carrito-pie .resumen {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+}
+
+/* Aviso */
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    z-index: 30;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: #333;
+    color: #fff;
+    font-size: 14px;
+    transform: translateX(-50%);
+    animation: sube 0.3s ease both;
+}
+
+/* Chat de cotización (simulado) */
+.chat {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    height: min(640px, 92vh);
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f6efe7;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    animation: sube 0.35s ease both;
+}
+
+.chat-cab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--grad);
+    color: #fff;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--o4);
+    font-weight: 800;
+}
+
+.chat-cab b {
+    display: block;
+    line-height: 1.2;
+}
+
+.chat-cab small {
+    opacity: 0.9;
+}
+
+.chat-cab small::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #3be37a;
+}
+
+.chat-cab button {
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.chat-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding: 16px 14px;
+}
+
+.msg {
+    max-width: 84%;
+    padding: 9px 12px 6px;
+    border-radius: 14px;
+    line-height: 1.4;
+    animation: pop 0.35s ease both;
+}
+
+.msg small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.msg.yo {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: var(--grad);
+    color: #fff;
+}
+
+.msg.tienda {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.lista-cot {
+    margin: 4px 0;
+    min-width: 200px;
+}
+
+.lista-cot .fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.lista-cot .fila:last-of-type {
+    border-bottom: 0;
+}
+
+.lista-cot .total {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.6);
+    font-weight: 700;
+}
+
+.escribiendo {
+    display: flex;
+    align-self: flex-start;
+    gap: 5px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.escribiendo i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #bbb;
+    animation: salta 1s infinite;
+}
+
+.escribiendo i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.escribiendo i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.chat-pie {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px 16px;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.btn-wsp {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+@keyframes aparece {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes sube {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@keyframes pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    60% {
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes salta {
+    0%,
+    60%,
+    100% {
+        transform: none;
+    }
+    30% {
+        transform: translateY(-5px);
+        background: var(--o1);
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .chat {
+        height: 100dvh;
+        max-width: none;
+        border-radius: 0;
+    }
+
+    .modal:has(.chat) {
+        padding: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

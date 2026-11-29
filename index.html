@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- INDICACIÓN: título de la pestaña del navegador (y de Google). -->
+    <title>Nombre de tu tienda</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul class="menu" id="menu">
+                <!-- INDICACIÓN: menú opcional. Agrega enlaces así: <li><a href="https://tu-enlace.com">Texto</a></li> -->
+            </ul>
+        </nav>
+        <section class="textos-header">
+            <!-- INDICACIÓN: nombre de la tienda y frase de bienvenida. -->
+            <h1>Nombre de tu tienda</h1>
+            <h2>Lorem ipsum dolor sit amet</h2>
+        </section>
+        <div style="height: 150px; overflow: hidden;"><svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height: 100%; width: 100%;"><path d="M0.00,49.98 C271.16,135.70 349.20,-49.98 530.19,97.22 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgb(255, 255, 255);"></path></svg></div>
+    </header>
+
+    <section class="contenedor sobre-nosotros">
+        <!-- INDICACIÓN: sección de información. Cambia el título y los textos. -->
+        <h2 class="titulo">Título de información</h2>
+        <div class="contenedor-sobre-nosotros">
+            <!-- INDICACIÓN: aquí va un video de YouTube. Reemplaza este bloque por:
+                 <iframe class="imagen-about-us" src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="Video" allowfullscreen></iframe> -->
+            <div class="imagen-about-us video-ph">Añadir video</div>
+            <div class="contenido-textos">
+                <h3><span>></span>Subtítulo uno</h3>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                </p>
+                <h3><span>></span>Subtítulo dos</h3>
+                <p>
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portafolio">
+        <div class="contenedor">
+            <!-- INDICACIÓN: catálogo. Cada bloque .imagen-port es un producto. El texto entre comillas de data-texto
+                 es lo que se ve al hacer clic; data-nombre es el nombre que aparece en el carrito y en la cotización.
+                 Para usar una foto, cambia el <div class="relleno"> por <img src="img/1.jpg" alt="">. -->
+            <h2 class="titulo">Título del catálogo</h2>
+            <div class="galeria-port">
+                <div class="imagen-port" data-nombre="Producto 1" data-texto="Lorem ipsum dolor sit amet, producto 1.">
+                    <div class="relleno">Producto 1</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 2" data-texto="Lorem ipsum dolor sit amet, producto 2.">
+                    <div class="relleno">Producto 2</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 3" data-texto="Lorem ipsum dolor sit amet, producto 3.">
+                    <div class="relleno">Producto 3</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 4" data-texto="Lorem ipsum dolor sit amet, producto 4.">
+                    <div class="relleno">Producto 4</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 5" data-texto="Lorem ipsum dolor sit amet, producto 5.">
+                    <div class="relleno">Producto 5</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 6" data-texto="Lorem ipsum dolor sit amet, producto 6.">
+                    <div class="relleno">Producto 6</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 7" data-texto="Lorem ipsum dolor sit amet, producto 7.">
+                    <div class="relleno">Producto 7</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 8" data-texto="Lorem ipsum dolor sit amet, producto 8.">
+                    <div class="relleno">Producto 8</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 9" data-texto="Lorem ipsum dolor sit amet, producto 9.">
+                    <div class="relleno">Producto 9</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 10" data-texto="Lorem ipsum dolor sit amet, producto 10.">
+                    <div class="relleno">Producto 10</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 11" data-texto="Lorem ipsum dolor sit amet, producto 11.">
+                    <div class="relleno">Producto 11</div>
+                </div>
+                <div class="imagen-port" data-nombre="Producto 12" data-texto="Lorem ipsum dolor sit amet, producto 12.">
+                    <div class="relleno">Producto 12</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-services">
+        <div class="contenedor">
+            <h2 class="titulo">Cotiza tus productos</h2>
+            <div class="servicio-cont">
+                <div class="tarjeta-contacto">
+                    <!-- INDICACIÓN: texto de la tarjeta. El botón abre el chat de cotización con lo que hay en el carrito.
+                         El nombre de la tienda, el WhatsApp (opcional) y los mensajes del chat se cambian al inicio de app.js. -->
+                    <p>Agrega productos del catálogo al carrito, elige la cantidad y pulsa el botón para cotizar.</p>
+                    <button class="dm-button" id="btn-cotizar" type="button">Cotizar <span class="cuenta" hidden>0</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <!-- INDICACIÓN: tres columnas de datos. Cambia el título (h4) y el dato de cada una. -->
+        <div class="contenedor-footer">
+            <div class="content-foo">
+                <h4>Teléfono</h4>
+                <p>+00 0 0000 0000</p>
+            </div>
+            <div class="content-foo">
+                <h4>Red social</h4>
+                <a class="button-2" href="#" target="_blank" rel="noopener">@usuario</a>
+            </div>
+            <div class="content-foo">
+                <h4>Ubicación</h4>
+                <a class="button-2" href="#" target="_blank" rel="noopener">Ciudad, País</a>
+            </div>
+        </div>
+        <h2 class="titulo-final">&copy;Tu marca</h2>
+    </footer>
+</body>
+
+</html>
