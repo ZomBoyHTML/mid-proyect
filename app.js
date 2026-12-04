@@ -55,11 +55,9 @@
 
     function pintar() {
         var n = total();
-        [fab.querySelector(".cuenta"), q("#btn-cotizar .cuenta")].forEach(function (c) {
-            if (!c) return;
-            c.textContent = n;
-            c.hidden = n === 0;
-        });
+        var c = fab.querySelector(".cuenta");
+        c.textContent = n;
+        c.hidden = n === 0;
         q("#total").textContent = n;
         q("#cotizar-carrito").disabled = n === 0;
         q("#vaciar").hidden = n === 0;
