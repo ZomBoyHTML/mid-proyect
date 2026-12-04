@@ -192,9 +192,6 @@
         bloquear();
     }
 
-    var bc = q("#btn-cotizar");
-    if (bc) bc.addEventListener("click", abrirChat);
-
     document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         if (q(".chat-ov")) cerrarChat();
